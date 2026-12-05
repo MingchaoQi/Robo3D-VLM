@@ -3,7 +3,8 @@
 <h4 align="center">From pixels to metric 3D space — grounding the full chain of embodied reasoning for zero-shot robotic manipulation</h4>
 
 <p align="center">
-  <b>Mingchao Qi, Zihao Liu, Yuanjin Li, Jie Li, Yuebo Meng, Xing Liu, Zhengxiong Liu, Panfeng Huang</b>
+  <b>Mingchao Qi<sup>*</sup>, Zihao Liu<sup>*</sup>, Yuanjin Li, Jie Li, Yuebo Meng, Xing Liu, Zhengxiong Liu, Panfeng Huang</b><br>
+  <sub><sup>*</sup> Equal contribution</sub>
 </p>
 
 <p align="center">
