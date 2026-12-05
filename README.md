@@ -27,6 +27,7 @@
 - [x] Paper on [arXiv](https://arxiv.org/abs/2611.38702)
 - [x] Project Page: [https://mingchaoqi.github.io/Robo3D-VLM/](https://mingchaoqi.github.io/Robo3D-VLM/)
 - [x] Benchmark on Hugging Face: [MingchaoQi/Robo3D_Bench](https://huggingface.co/datasets/MingchaoQi/Robo3D_Bench)
+- [x] [Robo3D-Bench evaluation code and instructions](Evaluation/README.md)
 - [ ] Training & Inference Code
 - [ ] Model Checkpoints & Robo3D-3M Dataset
 
