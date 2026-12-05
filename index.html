@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg?v=4">
+  <meta name="description" content="Robo3D-VLM is a 7B 3D-aware vision-language model that grounds the full chain of embodied reasoning in metric 3D space for zero-shot robotic manipulation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/style.css">
+</head>
+
+<body>
+  <!-- Sticky Top Glass Navigation Bar -->
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="#hero">
+        <img class="nav-brand-logo" src="./assets/images/logo.svg?v=4" alt="Robo3D-VLM logo" width="36" height="29">
+        <span>Robo3D-VLM</span>
+      </a>
+      <div class="nav-links" id="topNavLinks">
+        <a class="nav-link active" href="#highlights" data-section="highlights">Overview</a>
+        <a class="nav-link" href="#chartsOverview" data-section="chartsOverview">Charts</a>
+        <a class="nav-link" href="#demos" data-section="demos">Robot Demos</a>
+        <a class="nav-link" href="#method" data-section="method">Method</a>
+        <a class="nav-link" href="#dataset" data-section="dataset">Robo3D-3M</a>
+        <a class="nav-link" href="#results" data-section="results">Tables</a>
+        <a class="nav-link" href="#qualitative" data-section="qualitative">Analysis</a>
+        <a class="nav-link" href="#bibtex" data-section="bibtex">BibTeX</a>
+      </div>
+    </div>
+    <div class="top-progress-bar" id="topProgressBar"></div>
+  </nav>
+
+  <!-- ================================================================
+       HERO BANNER (Full-Bleed 3D Blueprint Header)
+       ================================================================ -->
+  <header class="hero-banner" id="hero">
+    <div class="hero-inner">
+      <div class="hero-venue-badge">
+        <span class="venue-dot"></span>
+        <span>arXiv:2611.38702</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-brand">Robo3D-VLM</span>: Grounding
+        <span class="hero-keyword">Embodied Reasoning</span> in
+        <span class="hero-keyword">3D</span> for Robotic Manipulation
+      </h1>
+
+      <p class="hero-subtitle">
+        Bridging the pixel-to-space gap by unifying spatial understanding, referring, affordance, placement, and 3D trajectory generation in metric 3D space.
+      </p>
+
+      <div class="hero-authors">
+        <span class="author-name">Mingchao Qi</span>,
+        <span class="author-name">Zihao Liu</span>,
+        <span class="author-name">Yuanjin Li</span>,
+        <span class="author-name">Jie Li</span>,
+        <span class="author-name">Yuebo Meng</span>,
+        <span class="author-name">Xing Liu</span>,
+        <span class="author-name">Zhengxiong Liu</span>,
+        <span class="author-name">Panfeng Huang</span>
+      </div>
+
+      <div class="hero-coord-strip">
+        <span>Pixel-Aligned 3D Encoding</span>
+        <span class="coord-sep">/</span>
+        <span class="coord-accent">Full-Chain 3D Reasoning</span>
+        <span class="coord-sep">/</span>
+        <span>3D-Rewarded GRPO &middot; Zero-Shot Control</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="cta-btn primary" href="https://arxiv.org/abs/2611.38702" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Paper (arXiv)</span>
+        </a>
+        <a class="cta-btn" href="https://huggingface.co/datasets/MingchaoQi/Robo3D_Bench" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Robo3D-Bench</span>
+        </a>
+        <a class="cta-btn" href="#demos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Robot Demos</span>
+        </a>
+        <a class="cta-btn" href="#dataset">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span>Robo3D-3M</span>
+          <span class="soon-tag">Soon</span>
+        </a>
+        <a class="cta-btn" href="https://github.com/MingchaoQi/Robo3D-VLM" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>Code</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ================================================================
+         HEADLINE KPI STRIP
+         ================================================================ -->
+    <section class="kpi-grid" aria-label="Headline performance metrics">
+      <div class="kpi-card">
+        <div class="kpi-accent-bar" style="background: linear-gradient(90deg, #2563eb, #38bdf8);"></div>
+        <div class="kpi-value">72.0%</div>
+        <div class="kpi-delta blue">+62.9 pts vs best baseline</div>
+        <div class="kpi-label"><strong>Robo3D-P</strong> 3D Pointing SR (no baseline exceeds 9.1%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-accent-bar" style="background: linear-gradient(90deg, #0d9488, #34d399);"></div>
+        <div class="kpi-value">88.0%</div>
+        <div class="kpi-delta emerald">+38.0 pts zero-shot</div>
+        <div class="kpi-label"><strong>Real-World Franka</strong> across 5 unseen manipulation tasks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-accent-bar" style="background: linear-gradient(90deg, #d97706, #fbbf24);"></div>
+        <div class="kpi-value">88.4%</div>
+        <div class="kpi-delta amber">+26.4 pts on WidowX</div>
+        <div class="kpi-label"><strong>SimplerEnv</strong> WidowX VM (88.4%) &amp; Google Robot VA (78.2%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-accent-bar" style="background: linear-gradient(90deg, #7c3aed, #60a5fa);"></div>
+        <div class="kpi-value">1.9 Rank</div>
+        <div class="kpi-delta teal">Best across 6 benchmarks</div>
+        <div class="kpi-label"><strong>Spatial Understanding</strong> (7B VLM beating GPT-5.6 Sol &amp; ER1.5)</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 1: HIGHLIGHTS & 5-STEP 3D REASONING CHAIN
+         ================================================================ -->
+    <div class="section-header-block" id="highlights">
+      <div>
+        <span class="section-eyebrow">01 / Overview</span>
+        <h2 class="tagline">Highlights &amp; Abstract</h2>
+      </div>
+      <span class="tagline-sub">From pixel guessing to metric 3D grounding</span>
+    </div>
+
+    <section class="card-surface">
+      <div class="tldr-header">
+        <span class="tldr-pill">TL;DR</span>
+        <span class="tldr-slogan">2D Image-Plane Pointing &rarr; Full-Chain Metric 3D Embodied Reasoning</span>
+      </div>
+      <p class="tldr-text">
+        Existing embodied VLMs either reason in the 2D image plane &mdash; failing on free-space waypoints, occluded targets, and articulated gripper motion &mdash; or address only isolated 3D skills.
+        <strong>Robo3D-VLM</strong> is a <strong>7B 3D-aware VLM</strong> that injects pixel-aligned 3D geometry directly into visual tokens, acquires metric spatial understanding via SFT, and masters the <strong>full chain of 3D embodied reasoning</strong> via GRPO reinforcement fine-tuning with modular rewards computed directly in 3D. Every prediction is emitted as unified 3D points <code class="mono">(u, v, d)</code> and executed directly by a motion planner &mdash; zero-shot, without any robot-specific action training.
+      </p>
+
+      <div class="divider-label"><span>Key Contributions</span></div>
+
+      <div class="kc-list">
+        <div class="kc-item">
+          <div class="kc-top">
+            <div class="kc-num">1</div>
+            <h3 class="kc-title">Robo3D-VLM Architecture &amp; 3D-RFT</h3>
+          </div>
+          <p class="kc-desc">
+            A <strong>pixel-aligned 3D visual encoding</strong> adds sinusoidal 3D coordinate embeddings directly to patch tokens without changing sequence length, followed by <strong>SFT + 3D-rewarded GRPO</strong> reinforcing any geometrically valid 3D prediction.
+          </p>
+        </div>
+
+        <div class="kc-item">
+          <div class="kc-top">
+            <div class="kc-num">2</div>
+            <h3 class="kc-title">Robo3D-3M &amp; Robo3D-Bench</h3>
+          </div>
+          <p class="kc-desc">
+            Over <strong>3M+ SFT samples</strong> and <strong>260K RFT problems</strong> lifted into metric 3D via automated pipelines with stereo depth &amp; robot-aligned extrinsics, paired with <strong>1,400 3D-verified test questions</strong> in Robo3D-Bench.
+          </p>
+        </div>
+
+        <div class="kc-item">
+          <div class="kc-top">
+            <div class="kc-num">3</div>
+            <h3 class="kc-title">Zero-Shot Sim &amp; Real Manipulation</h3>
+          </div>
+          <p class="kc-desc">
+            Reaches <strong>88.4%</strong> / <strong>78.2%</strong> on SimplerEnv WidowX / Google Robot and <strong>88.0%</strong> on five real-world Franka tasks (+38.0 pts over strongest baseline), extending seamlessly to <strong>long-horizon</strong> and <strong>contact-rich</strong> skills.
+          </p>
+        </div>
+      </div>
+
+      <div class="divider-label"><span>5-Step 3D Embodied Reasoning Chain</span></div>
+
+      <div class="chain-strip" id="chainStrip">
+        <div class="chain-step">
+          <span class="chain-badge badge-su">Step 1 &middot; 3D-SU</span>
+          <h4>3D Spatial Understanding</h4>
+          <p>Localize objects as 3D boxes and reason over metric direction, distance, and size.</p>
+        </div>
+        <div class="chain-step">
+          <span class="chain-badge badge-reg">Step 2 &middot; 3D-REG</span>
+          <h4>3D Referring Grounding</h4>
+          <p>Resolve relational expressions to 3D points inside the referred object's oriented 3D box.</p>
+        </div>
+        <div class="chain-step">
+          <span class="chain-badge badge-ofg">Step 3 &middot; 3D-OFG</span>
+          <h4>3D Functional Grounding</h4>
+          <p>Mark 3D contact points on visible functional surfaces (e.g., handles) from intended use.</p>
+        </div>
+        <div class="chain-step">
+          <span class="chain-badge badge-rrg">Step 4 &middot; 3D-RRG</span>
+          <h4>3D Region Grounding</h4>
+          <p>Predict placement points in free space or relational regions above support surfaces.</p>
+        </div>
+        <div class="chain-step">
+          <span class="chain-badge badge-tg">Step 5 &middot; 3D-TG</span>
+          <h4>3D Trace Generation</h4>
+          <p>Generate T=8 ordered 3D waypoints for both object-centric and end-effector motion.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ANIMATED PERFORMANCE CHARTS (Embodied-R1.5 Style)
+         ================================================================ -->
+    <section class="card-surface" id="chartsOverview" aria-label="Animated benchmark overview charts">
+      <!-- Chart 1: 3D Embodied Reasoning & Spatial Benchmarks -->
+      <div class="chart-block">
+        <div class="chart-header-row">
+          <h3 class="chart-heading-accent">3D Embodied Reasoning &amp; Spatial Understanding Benchmarks</h3>
+        </div>
+        <p class="chart-subtitle">
+          Direct comparison against frontier general-purpose and embodied VLMs. Notably, on direct 3D pointing verification (<strong>Robo3D-P</strong>), Robo3D-VLM reaches <strong>72.0%</strong> while no baseline exceeds <strong>9.1%</strong>.
+        </p>
+        <div class="svg-chart-stage" id="chart-vlm-overall"></div>
+        <div class="chart-legend" id="legend-vlm-overall"></div>
+      </div>
+
+      <!-- Chart 2: Per-Benchmark / Per-Task Interactive Carousel -->
+      <div class="chart-block">
+        <div class="carousel-top-bar">
+          <div>
+            <h3 class="chart-heading-accent">Per-Task &amp; Per-Benchmark Breakdown</h3>
+            <p class="chart-subtitle" style="margin-bottom: 0; margin-top: 4px;">Switch across Real-World Franka tasks, SimplerEnv suites, and 3D spatial metrics.</p>
+          </div>
+          <div class="carousel-pills" id="benchCarouselPills"></div>
+        </div>
+        <div class="carousel-wrapper">
+          <button class="carousel-arrow" id="benchCarouselLeft" aria-label="Previous chart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="benchCarouselTrack"></div>
+          </div>
+          <button class="carousel-arrow" id="benchCarouselRight" aria-label="Next chart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div class="carousel-dots" id="benchCarouselDots"></div>
+        <div class="chart-legend" id="benchCarouselLegend"></div>
+      </div>
+
+      <!-- Chart 3: Zero-Shot Manipulation Overall Comparison -->
+      <div class="chart-block">
+        <div class="chart-header-row">
+          <h3 class="chart-heading-accent">Zero-Shot Robotic Manipulation Comparison</h3>
+        </div>
+        <div class="callout-box" style="margin-top: 10px; margin-bottom: 14px;">
+          <p>
+            Without any robot-specific action training or fine-tuning on SimplerEnv / Franka demonstrations, <strong>Robo3D-VLM</strong> surpasses both action-trained VLAs (GR00T-N1.5/N1.6, &pi;<sub>0.5</sub>, OpenVLA-OFT) and zero-shot embodied pipelines across simulation and the real world.
+          </p>
+        </div>
+        <div class="svg-chart-stage" id="chart-manip-overall"></div>
+        <div class="chart-legend" id="legend-manip-overall"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: REAL-WORLD ROBOT DEMOS (SPLIT FROM demo.mp4)
+         ================================================================ -->
+    <div class="section-header-block" id="demos">
+      <div>
+        <span class="section-eyebrow">02 / Physical Deployment</span>
+        <h2 class="tagline">Real-World Franka Robot Demos</h2>
+      </div>
+      <span class="tagline-sub">Zero-shot deployment &middot; Single third-person RealSense D455 &middot; 8 split task clips</span>
+    </div>
+
+    <section class="card-surface">
+      <div class="callout-box">
+        <p>
+          All real-world trials run <strong>zero-shot</strong> on a <strong>Franka Research 3 (FR3)</strong> arm with a single third-person Intel RealSense D455 RGB-D camera &mdash; no wrist camera, no task-specific action training, and no 2D-to-depth lookup. Predicted 3D trajectories are transformed via hand-eye calibration and executed directly with <strong>cuRobo</strong> (with closed-loop re-planning at 1.5 Hz). Below, we present the quantitative real-world evaluation alongside <strong>8 individual task clips</strong> split from our evaluation video (shown at 3&times; speed).
+        </p>
+      </div>
+
+      <!-- Real-World Quantitative Table (directly visible above videos, Embodied-R1.5 style) -->
+      <div style="margin-bottom: 26px;">
+        <h3 class="chart-heading-accent" style="font-size: 18px; margin-bottom: 12px;">Real-World Manipulation Results (Franka FR3 &middot; 10 Trials / Task)</h3>
+        <div class="table-scroll" style="margin-bottom: 10px;">
+          <table class="bench-table">
+            <thead>
+              <tr class="subhead">
+                <th class="col-model">Method</th>
+                <th>Setting</th>
+                <th>Apple to Bowl<br><span style="font-weight:400; color:#64748b;">(3D-REG)</span></th>
+                <th>Pot on Plate<br><span style="font-weight:400; color:#64748b;">(3D-OFG)</span></th>
+                <th>Middle Block<br><span style="font-weight:400; color:#64748b;">(3D-SU)</span></th>
+                <th>Stack Blocks<br><span style="font-weight:400; color:#64748b;">(3D-RRG)</span></th>
+                <th>Open Drawer<br><span style="font-weight:400; color:#64748b;">(3D-TG)</span></th>
+                <th class="v-sep">Average</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-model">OpenVLA-OFT</td><td>50 Demos FT</td><td>80.0</td><td>40.0</td><td>10.0</td><td>40.0</td><td>10.0</td><td class="v-sep">36.0</td></tr>
+              <tr><td class="col-model">&pi;<sub>0.5</sub></td><td>50 Demos FT</td><td>90.0</td><td>60.0</td><td>10.0</td><td>50.0</td><td>10.0</td><td class="v-sep">44.0</td></tr>
+              <tr><td class="col-model">MOKA</td><td>Zero-Shot</td><td>60.0</td><td>40.0</td><td>50.0</td><td>10.0</td><td>50.0</td><td class="v-sep">42.0</td></tr>
+              <tr><td class="col-model">Embodied-R1</td><td>Zero-Shot</td><td class="best">100.0</td><td>70.0</td><td>60.0</td><td>20.0</td><td>0.0</td><td class="v-sep second">50.0</td></tr>
+              <tr class="ours-row"><td class="col-model">Robo3D-VLM (Ours)</td><td><strong>Zero-Shot</strong></td><td class="best">100.0</td><td class="best">100.0</td><td class="best">90.0</td><td class="best">70.0</td><td class="best">80.0</td><td class="v-sep best">88.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note" style="margin: 0;">VLA baselines are fine-tuned with 50 teleoperated demonstrations per task; MOKA, Embodied-R1, and Robo3D-VLM are evaluated zero-shot in randomized unseen scenes.</p>
+      </div>
+
+      <!-- Controls: Filter + Playback Speed -->
+      <div class="demo-controls-bar">
+        <div class="demo-filter-tabs" role="tablist" aria-label="Demo category filter">
+          <button class="demo-filter-btn active" data-filter="all">All 8 Tasks</button>
+          <button class="demo-filter-btn" data-filter="core">5 Core Chain Tasks</button>
+          <button class="demo-filter-btn" data-filter="complex">Long-Horizon &amp; Contact-Rich (3)</button>
+        </div>
+        <div class="speed-controls">
+          <span>Playback:</span>
+          <button class="speed-btn active" data-speed="1">1&times;</button>
+          <button class="speed-btn" data-speed="1.5">1.5&times;</button>
+          <button class="speed-btn" data-speed="2">2&times;</button>
+        </div>
+      </div>
+
+      <!-- Interactive Spotlight Theater -->
+      <div class="spotlight-theater">
+        <div>
+          <div class="spotlight-video-box">
+            <video id="spotlightVideo" autoplay muted loop playsinline controls poster="./assets/posters/demo1_apple_to_bowl.jpg">
+              <source src="./assets/videos/demo1_apple_to_bowl.mp4" type="video/mp4">
+            </video>
+            <div class="spotlight-badge-overlay">
+              <span class="overlay-pill accent" id="spotlightCapBadge">Demo 1 &middot; 3D-REG</span>
+              <span class="overlay-pill" id="spotlightSrBadge">100% SR (10/10)</span>
+            </div>
+          </div>
+          <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: #f8fafc;" id="spotlightTitle">
+                Place the green apple in the bowl.
+              </div>
+              <div style="font-size: 13.5px; color: #94a3b8; margin-top: 3px;" id="spotlightDesc">
+                Probes 3D Referring Expression Grounding (3D-REG): distinguishes the green apple among fruit &amp; vegetable distractors in unseen clutter.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-playlist" id="spotlightPlaylist" aria-label="Task playlist">
+          <div class="playlist-header">Select a Task Clip (8 Demos)</div>
+          <!-- Populated by main.js -->
+        </div>
+      </div>
+
+      <!-- Grid 1: Five Core Real-World Tasks -->
+      <div class="video-section-label" data-group="core">
+        <h3>Core Zero-Shot Tasks &mdash; Probing Every Step of the 3D Reasoning Chain</h3>
+        <span>88.0% average success rate across 50 unseen trials (10 trials / task)</span>
+      </div>
+
+      <div class="rw-video-grid" id="coreVideoGrid" data-group="core">
+        <!-- Demo 1 -->
+        <article class="video-card" data-category="core" data-demo-id="demo1">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo1_apple_to_bowl.jpg">
+              <source src="./assets/videos/demo1_apple_to_bowl.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo1_apple_to_bowl.mp4" data-expand-caption="Demo 1 (3D-REG) — Place the green apple in the bowl. (100% SR)" title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-reg" style="margin: 0;">Demo 1 &middot; 3D-REG</span>
+              <span class="video-sr-pill">100.0% SR</span>
+            </div>
+            <h4 class="video-card-title">Place the green apple in the bowl.</h4>
+            <p class="video-card-desc">Resolves color &amp; category referring among multiple fruit and vegetable distractors in 3D.</p>
+          </div>
+        </article>
+
+        <!-- Demo 2 -->
+        <article class="video-card" data-category="core" data-demo-id="demo2">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo2_pot_on_plate.jpg">
+              <source src="./assets/videos/demo2_pot_on_plate.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo2_pot_on_plate.mp4" data-expand-caption="Demo 2 (3D-OFG) — Place the red pot on the blue plate. (100% SR)" title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-ofg" style="margin: 0;">Demo 2 &middot; 3D-OFG</span>
+              <span class="video-sr-pill">100.0% SR</span>
+            </div>
+            <h4 class="video-card-title">Place the red pot on the blue plate.</h4>
+            <p class="video-card-desc">Grounds the thin pot handle directly on its 3D functional surface without snapping to background depth.</p>
+          </div>
+        </article>
+
+        <!-- Demo 3 -->
+        <article class="video-card" data-category="core" data-demo-id="demo3">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo3_middle_cube.jpg">
+              <source src="./assets/videos/demo3_middle_cube.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo3_middle_cube.mp4" data-expand-caption="Demo 3 (3D-SU) — Place the middle cube in the green bowl. (90% SR)" title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-su" style="margin: 0;">Demo 3 &middot; 3D-SU</span>
+              <span class="video-sr-pill">90.0% SR</span>
+            </div>
+            <h4 class="video-card-title">Place the middle cube in the green bowl.</h4>
+            <p class="video-card-desc">Identifies the middle block among identical orange cubes using metric 3D spatial understanding.</p>
+          </div>
+        </article>
+
+        <!-- Demo 4 -->
+        <article class="video-card" data-category="core" data-demo-id="demo4">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo4_stack_cubes.jpg">
+              <source src="./assets/videos/demo4_stack_cubes.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo4_stack_cubes.mp4" data-expand-caption="Demo 4 (3D-RRG) — Stack the orange cube on the red cube. (70% SR)" title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-rrg" style="margin: 0;">Demo 4 &middot; 3D-RRG</span>
+              <span class="video-sr-pill">70.0% SR</span>
+            </div>
+            <h4 class="video-card-title">Stack the orange cube on the red cube.</h4>
+            <p class="video-card-desc">Predicts a free-space placement waypoint above the red block (vs 20% for 2D-lifting baselines).</p>
+          </div>
+        </article>
+
+        <!-- Demo 5 -->
+        <article class="video-card" data-category="core" data-demo-id="demo5">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo5_open_drawer.jpg">
+              <source src="./assets/videos/demo5_open_drawer.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo5_open_drawer.mp4" data-expand-caption="Demo 5 (3D-TG) — Open the top drawer. (80% SR)" title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-tg" style="margin: 0;">Demo 5 &middot; 3D-TG</span>
+              <span class="video-sr-pill">80.0% SR</span>
+            </div>
+            <h4 class="video-card-title">Open the top drawer.</h4>
+            <p class="video-card-desc">Predicts a 3D end-effector trajectory approaching the handle and pulling cleanly along the slide axis.</p>
+          </div>
+        </article>
+
+        <!-- Compact summary card in 6th slot on 3-col grid -->
+        <article class="video-card" data-category="core" style="background: linear-gradient(150deg, #eff6ff 0%, #f0fdfa 100%); border-color: rgba(37, 99, 235, 0.22); justify-content: center; padding: 22px;">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: var(--blue-deep); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">
+            Real-World Benchmark Summary
+          </div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 800; color: var(--ink-primary); line-height: 1.05; margin-bottom: 10px;">
+            88.0% <span style="font-size: 16px; font-weight: 600; color: #047857;">(+38.0 pts)</span>
+          </div>
+          <p style="font-size: 13.5px; color: var(--ink-secondary); margin: 0 0 14px; line-height: 1.6;">
+            Zero-shot Robo3D-VLM outperforms <strong>Embodied-R1</strong> (50.0%), <strong>&pi;<sub>0.5</sub></strong> fine-tuned with 50 demos/task (44.0%), <strong>MOKA</strong> (42.0%), and <strong>OpenVLA-OFT</strong> (36.0%).
+          </p>
+          <a href="#results" style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; color: var(--blue-primary); text-decoration: none;">
+            Jump to full tables &rarr;
+          </a>
+        </article>
+      </div>
+
+      <!-- Grid 2: Long-Horizon & Contact-Rich Scenarios -->
+      <div class="video-section-label" data-group="complex">
+        <h3>Long-Horizon &amp; Contact-Rich Manipulation</h3>
+        <span>Composing high-level planners (GPT-4o) and low-level impedance controllers with Robo3D-VLM</span>
+      </div>
+
+      <div class="rw-video-grid cols-3" id="complexVideoGrid" data-group="complex">
+        <!-- Demo 6 -->
+        <article class="video-card" data-category="complex" data-demo-id="demo6">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo6_long_drawer_apple.jpg">
+              <source src="./assets/videos/demo6_long_drawer_apple.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo6_long_drawer_apple.mp4" data-expand-caption="Long-Horizon Demo 6 — Open the top drawer and place the green apple inside." title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-su" style="margin: 0;">Long-Horizon &middot; Demo 6</span>
+              <span class="video-sr-pill" style="background: rgba(37,99,235,0.1); color: #1d4ed8;">Multi-Step</span>
+            </div>
+            <h4 class="video-card-title">Open the top drawer and place the green apple inside.</h4>
+            <p class="video-card-desc">GPT-4o decomposes the task; Robo3D-VLM generates an EE pull trace, then refers and places the apple inside the revealed drawer.</p>
+          </div>
+        </article>
+
+        <!-- Demo 7 -->
+        <article class="video-card" data-category="complex" data-demo-id="demo7">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo7_long_fruit_bread.jpg">
+              <source src="./assets/videos/demo7_long_fruit_bread.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo7_long_fruit_bread.mp4" data-expand-caption="Long-Horizon Demo 7 — Place the fruit on the plate, then bring the bread over it." title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-su" style="margin: 0;">Long-Horizon &middot; Demo 7</span>
+              <span class="video-sr-pill" style="background: rgba(37,99,235,0.1); color: #1d4ed8;">Multi-Step</span>
+            </div>
+            <h4 class="video-card-title">Place the fruit on the plate, then bring the bread over it.</h4>
+            <p class="video-card-desc">Sequential multi-object 3D grounding and collision-aware transport executed directly from updated RGB-D observations.</p>
+          </div>
+        </article>
+
+        <!-- Demo 8 -->
+        <article class="video-card" data-category="complex" data-demo-id="demo8">
+          <div class="video-media-wrap">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/posters/demo8_contact_wipe.jpg">
+              <source src="./assets/videos/demo8_contact_wipe.mp4" type="video/mp4">
+            </video>
+            <button class="video-expand-btn" data-expand-video="./assets/videos/demo8_contact_wipe.mp4" data-expand-caption="Contact-Rich Demo 8 — Slide the tool along the surface in the positive X direction." title="Expand video">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="video-card-body">
+            <div class="video-card-top">
+              <span class="chain-badge badge-tg" style="margin: 0;">Contact-Rich &middot; Demo 8</span>
+              <span class="video-sr-pill" style="background: rgba(217,119,6,0.12); color: #b45309;">Impedance Ctrl</span>
+            </div>
+            <h4 class="video-card-title">Slide the tool along the surface in the positive X direction.</h4>
+            <p class="video-card-desc">Predicts a 3D end-effector trajectory hugging the board surface, tracked with impedance control to wipe cleanly.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: METHOD OVERVIEW
+         ================================================================ -->
+    <div class="section-header-block" id="method">
+      <div>
+        <span class="section-eyebrow">03 / Architecture &amp; Training</span>
+        <h2 class="tagline">Method: Robo3D-VLM</h2>
+      </div>
+      <span class="tagline-sub">Pixel-aligned 3D geometry + Two-stage SFT &amp; 3D-rewarded GRPO</span>
+    </div>
+
+    <section class="card-surface">
+      <div class="figure-frame" data-zoom-img="./assets/images/overview.png" data-zoom-caption="Overview of Robo3D-VLM: Pixel-aligned 3D visual encoding, Stage 1 SFT for 3D spatial understanding, Stage 2 RFT with 3D modular rewards, and the resulting 5-step 3D embodied reasoning chain.">
+        <img src="./assets/images/overview.png" alt="Overview of Robo3D-VLM architecture and 3D embodied reasoning chain">
+        <span class="figure-zoom-hint">Click to zoom</span>
+      </div>
+      <p class="figure-caption">
+        <strong>Figure 1 &mdash; Overview of Robo3D-VLM.</strong> Given an RGB image, its pixel-aligned point cloud, and a task instruction, Robo3D-VLM (built on Qwen2.5-VL-7B-Instruct) fuses 3D geometry directly into visual tokens and outputs unified 3D points <code class="mono">(u, v, d)</code> across the entire embodied reasoning chain: <strong>3D-SU &rarr; 3D-REG &rarr; 3D-OFG &rarr; 3D-RRG &rarr; 3D-TG</strong>.
+      </p>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <div class="method-card-eyebrow">01 &middot; Unified Representation</div>
+          <h4>Decoupled (u, v, d) 3D Points</h4>
+          <p>
+            Instead of predicting raw camera-frame <code>(x, y, z)</code>, Robo3D-VLM predicts image-plane <code>(u, v)</code> and absolute depth <code>d</code>, converting via intrinsics <code>K</code>. Because <code>d</code> is predicted rather than looked up from sensor depth, waypoints can lie in <strong>free space</strong> or behind occluders.
+          </p>
+          <span class="formula-pill">x = d &middot; K<sup>&minus;1</sup> [u, v, 1]<sup>&top;</sup></span>
+        </div>
+
+        <div class="method-card">
+          <div class="method-card-eyebrow">02 &middot; Geometry Injection</div>
+          <h4>Pixel-Aligned 3D Visual Encoding</h4>
+          <p>
+            The aligned point cloud is downsampled to the ViT patch grid and mapped via sinusoidal positional encodings summed across <code>x, y, z</code>, then added directly to patch visual tokens &mdash; preserving pretrained RGB features with <strong>zero extra tokens or inference overhead</strong>.
+          </p>
+          <span class="formula-pill">F&#x0303;<sub>img</sub> = F<sub>img</sub> + &Sigma;<sub>&alpha;&isin;{x,y,z}</sub> PE(&alpha;)</span>
+        </div>
+
+        <div class="method-card">
+          <div class="method-card-eyebrow">03 &middot; Two-Stage Training</div>
+          <h4>SFT &rarr; 3D-Rewarded GRPO</h4>
+          <p>
+            Two-step SFT first builds metric 3D grounding and spatial reasoning. Next, GRPO RFT optimizes explicit <code>&lt;think&gt;</code> reasoning with <strong>modular 3D rewards</strong> (Format, 3D Hit, 3D Distance, and 3D Trace RMSE/DFD), reinforcing any valid 3D target rather than memorizing one answer.
+          </p>
+          <span class="formula-pill">R = &Sigma; w<sub>r</sub> r &isin; [0, 1] (computed in 3D)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: DATASET (Robo3D-3M) & BENCHMARK (Robo3D-Bench)
+         ================================================================ -->
+    <div class="section-header-block" id="dataset">
+      <div>
+        <span class="section-eyebrow">04 / Data &amp; Evaluation</span>
+        <h2 class="tagline">Robo3D-3M Dataset &amp; Robo3D-Bench</h2>
+      </div>
+      <span class="tagline-sub">3M+ metric 3D samples &middot; Automated stereo &amp; robot-aligned re-annotation</span>
+    </div>
+
+    <section class="card-surface">
+      <div class="figure-frame" data-zoom-img="./assets/images/dataset.png" data-zoom-caption="Overview of Robo3D-3M: Statistics of SFT data (3M+), RFT data (260K), data sources, and automated pipelines for 3D spatial understanding, embodied reasoning, and 3D trajectories.">
+        <img src="./assets/images/dataset.png" alt="Overview of Robo3D-3M dataset statistics and construction pipelines">
+        <span class="figure-zoom-hint">Click to zoom</span>
+      </div>
+      <p class="figure-caption">
+        <strong>Figure 2 &mdash; Overview of Robo3D-3M.</strong> Fully automated pipelines lift 2D web images, 3D indoor scans, and real/simulated robot episodes into a shared metric camera-frame 3D space. Every RFT problem is paired with a 3D verification target (oriented 3D box, visible functional surface, support region, or 3D trajectory) used exclusively by the 3D reward.
+      </p>
+
+      <div class="two-col-grid">
+        <div class="method-card">
+          <div class="method-card-eyebrow">Training Corpus</div>
+          <h4>Robo3D-3M (3M+ SFT &middot; 260K RFT)</h4>
+          <p>
+            Combines broad web semantics, room-scale scans, and centimeter-accurate tabletop manipulation data. The 260K RFT suite spans <strong>74.8K 3D-REG</strong>, <strong>40.0K 3D-OFG</strong>, <strong>52.7K 3D-RRG</strong>, and <strong>92.8K 3D-TG</strong> (60.2K object-centric + 32.6K end-effector traces).
+          </p>
+          <div class="dataset-pill-grid">
+            <span class="data-chip">OpenImages</span>
+            <span class="data-chip">Objects365</span>
+            <span class="data-chip">CA-1M</span>
+            <span class="data-chip">ScanNet</span>
+            <span class="data-chip">DROID</span>
+            <span class="data-chip">BridgeData V2</span>
+            <span class="data-chip">Galaxea</span>
+            <span class="data-chip">AgiBot World</span>
+            <span class="data-chip">RoboTwin 2.0</span>
+            <span class="data-chip">HANDAL</span>
+            <span class="data-chip">RoboRefIt</span>
+            <span class="data-chip">RoboPoint</span>
+          </div>
+        </div>
+
+        <div class="method-card">
+          <div class="method-card-eyebrow">3D Evaluation Suite</div>
+          <h4>Robo3D-Bench (1,400 Questions)</h4>
+          <p>
+            Fills the gap of 2D-only pointing benchmarks by verifying embodied reasoning directly in metric 3D across disjoint real-world and simulated scenes:
+          </p>
+          <ul style="margin: 10px 0 14px; padding-left: 18px; font-size: 13.8px; color: var(--ink-secondary); line-height: 1.65;">
+            <li><strong>Robo3D-P (800 questions):</strong> Evenly covers 3D-REG, 3D-OFG, and 3D-RRG; succeeds only if predicted 3D point lies within <strong>5 cm</strong> of target geometry <em>and</em> projects inside the target mask.</li>
+            <li><strong>Robo3D-T (600 trajectories):</strong> Split evenly between object-centric and end-effector 3D traces (8 ordered waypoints), evaluated by <strong>RMSE (cm)</strong> and <strong>DFD (cm)</strong>.</li>
+          </ul>
+          <a href="https://huggingface.co/datasets/MingchaoQi/Robo3D_Bench" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; color: var(--blue-primary); text-decoration: none;">
+            Download Robo3D-Bench on Hugging Face &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: QUANTITATIVE RESULTS (ALL TABLES EXPANDED — NO HIDDEN TABS)
+         ================================================================ -->
+    <div class="section-header-block" id="results">
+      <div>
+        <span class="section-eyebrow">05 / Quantitative Evaluation</span>
+        <h2 class="tagline">Comprehensive Benchmark Results</h2>
+      </div>
+      <span class="tagline-sub">Full tables expanded across spatial understanding, 3D embodied reasoning, simulation &amp; ablations</span>
+    </div>
+
+    <section class="card-surface">
+      <!-- Quick-jump anchor strip (optional shortcut; all tables are visible directly below) -->
+      <div class="quick-jump-bar" aria-label="Jump to result table">
+        <span class="quick-jump-label">Jump to:</span>
+        <a class="quick-jump-link" href="#tbl-spatial">1. Spatial Understanding (6 Benchmarks)</a>
+        <a class="quick-jump-link" href="#tbl-pointing">2. Pointing &amp; 3D Traces (Robo3D-Bench)</a>
+        <a class="quick-jump-link" href="#tbl-simpler">3. SimplerEnv Zero-Shot</a>
+        <a class="quick-jump-link" href="#tbl-ablation">4. Ablation &amp; Joint Chain</a>
+      </div>
+
+      <!-- BLOCK 1: Spatial Understanding -->
+      <div class="expanded-table-block" id="tbl-spatial">
+        <h3 class="chart-heading-accent" style="margin-bottom: 12px;">1. 3D Spatial Understanding Benchmarks (6 Benchmarks &middot; 13 Metrics)</h3>
+        <div class="callout-box">
+          <p>
+            With only <strong>7B parameters</strong>, Robo3D-VLM achieves the <strong>best average rank (1.9)</strong> across all 13 metrics, outperforming <strong>GPT-5.6 Sol (3.2)</strong> and <strong>Embodied-R1.5 (5.5)</strong>. Gains are largest on 3D metrics: <strong>+10.2</strong> on RoboSpatial (81.3) and <strong>+8.6</strong> on EmbSpatial-Bench (89.3).
+          </p>
+        </div>
+        <div class="table-scroll">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="col-model" rowspan="2">Model</th>
+                <th colspan="3">CV-Bench</th>
+                <th colspan="3" class="v-sep">BLINK</th>
+                <th colspan="3" class="v-sep">CRPE</th>
+                <th colspan="2" class="v-sep">SAT</th>
+                <th class="v-sep">RoboSp.</th>
+                <th>EmbSp.</th>
+                <th class="v-sep" rowspan="2">Rank &darr;</th>
+              </tr>
+              <tr class="subhead">
+                <th>2DRel</th><th>3DDep</th><th>3DDis</th>
+                <th class="v-sep">ObjLoc</th><th>RelDep</th><th>SpRel</th>
+                <th class="v-sep">Subj.</th><th>Pred.</th><th>Obj.</th>
+                <th class="v-sep">Val</th><th>Real</th>
+                <th class="v-sep">All</th>
+                <th>Test</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-sep"><td colspan="15">General-Purpose VLMs</td></tr>
+              <tr><td class="col-model">GPT-4o</td><td>85.5</td><td>87.8</td><td>78.2</td><td class="v-sep">59.8</td><td>74.2</td><td>69.2</td><td class="v-sep">81.9</td><td>71.8</td><td>73.6</td><td class="v-sep">49.4</td><td>57.5</td><td class="v-sep">44.4</td><td>49.1</td><td class="v-sep">9.8</td></tr>
+              <tr><td class="col-model">GPT-5.6 Sol</td><td class="second">95.9</td><td>94.3</td><td>87.2</td><td class="v-sep second">77.9</td><td class="second">90.3</td><td>82.5</td><td class="v-sep second">88.5</td><td class="best">76.0</td><td class="best">80.6</td><td class="v-sep">84.0</td><td class="best">88.7</td><td class="v-sep">65.1</td><td>80.7</td><td class="v-sep second">3.2</td></tr>
+              <tr><td class="col-model">Qwen3-VL-8B</td><td>94.0</td><td>95.7</td><td>90.2</td><td class="v-sep">71.3</td><td>83.9</td><td class="best">86.0</td><td class="v-sep">77.9</td><td>68.4</td><td>74.9</td><td class="v-sep">55.5</td><td>74.0</td><td class="v-sep">67.3</td><td>79.8</td><td class="v-sep">5.9</td></tr>
+              <tr><td class="col-model">InternVL3.5-8B</td><td>92.9</td><td>85.7</td><td>83.0</td><td class="v-sep">64.8</td><td>79.8</td><td>83.9</td><td class="v-sep">74.2</td><td>57.8</td><td>65.6</td><td class="v-sep">56.4</td><td>58.7</td><td class="v-sep">54.2</td><td>68.4</td><td class="v-sep">9.5</td></tr>
+              <tr class="group-sep"><td colspan="15">Embodied VLMs</td></tr>
+              <tr><td class="col-model">RoboBrain2.5-8B</td><td>94.5</td><td>96.2</td><td>91.2</td><td class="v-sep">61.5</td><td>86.3</td><td>82.5</td><td class="v-sep">75.8</td><td>65.2</td><td>70.3</td><td class="v-sep">59.6</td><td>67.3</td><td class="v-sep">63.8</td><td>75.0</td><td class="v-sep">7.1</td></tr>
+              <tr><td class="col-model">VeBrain</td><td>84.5</td><td>77.7</td><td>76.5</td><td class="v-sep">51.6</td><td>71.8</td><td class="second">85.3</td><td class="v-sep">78.1</td><td>62.3</td><td>70.3</td><td class="v-sep">60.9</td><td>66.0</td><td class="v-sep">44.0</td><td>67.8</td><td class="v-sep">9.9</td></tr>
+              <tr><td class="col-model">MiMo-Embodied</td><td class="best">96.2</td><td>92.8</td><td>87.0</td><td class="v-sep">56.6</td><td>79.0</td><td>81.8</td><td class="v-sep">78.1</td><td>66.4</td><td>70.9</td><td class="v-sep">66.9</td><td>70.0</td><td class="v-sep">57.7</td><td>75.9</td><td class="v-sep">7.2</td></tr>
+              <tr><td class="col-model">Pelican-VL-1.0</td><td>86.9</td><td>82.8</td><td>81.2</td><td class="v-sep">51.6</td><td>79.0</td><td>83.2</td><td class="v-sep">79.6</td><td>62.5</td><td>69.6</td><td class="v-sep">59.9</td><td>66.7</td><td class="v-sep">56.2</td><td>70.4</td><td class="v-sep">9.1</td></tr>
+              <tr><td class="col-model">Embodied-R1.5</td><td>94.9</td><td>96.3</td><td>87.3</td><td class="v-sep">67.2</td><td>85.5</td><td>78.3</td><td class="v-sep">82.4</td><td>68.4</td><td>71.2</td><td class="v-sep">83.6</td><td>74.0</td><td class="v-sep">71.1</td><td>75.9</td><td class="v-sep">5.5</td></tr>
+              <tr class="group-sep"><td colspan="15">Ours &amp; Variants</td></tr>
+              <tr><td class="col-model">Robo3D-SFT</td><td>94.6</td><td class="second">96.8</td><td class="second">91.4</td><td class="v-sep">76.2</td><td>89.6</td><td>80.1</td><td class="v-sep">87.5</td><td>72.6</td><td>78.9</td><td class="v-sep second">84.9</td><td>76.7</td><td class="v-sep second">78.4</td><td class="second">86.5</td><td class="v-sep">3.5</td></tr>
+              <tr><td class="col-model">Robo3D-VLM w/o 3D</td><td>94.8</td><td>93.1</td><td>86.2</td><td class="v-sep">74.9</td><td>85.3</td><td>79.8</td><td class="v-sep">87.9</td><td>72.9</td><td>79.1</td><td class="v-sep">83.2</td><td>75.8</td><td class="v-sep">72.6</td><td>82.1</td><td class="v-sep">4.9</td></tr>
+              <tr class="ours-row"><td class="col-model">Robo3D-VLM (Ours)</td><td>95.2</td><td class="best">98.0</td><td class="best">93.5</td><td class="v-sep best">78.7</td><td class="best">91.9</td><td>80.4</td><td class="v-sep best">89.2</td><td class="second">74.3</td><td class="second">80.4</td><td class="v-sep best">87.1</td><td class="second">79.3</td><td class="v-sep best">81.3</td><td class="best">89.3</td><td class="v-sep best">1.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Table 1: Bold blue indicates best result; underlined indicates second best. Point clouds for RGB-only benchmarks are estimated by MoGe-3.</p>
+      </div>
+
+      <div class="expanded-table-divider"></div>
+
+      <!-- BLOCK 2: Embodied Pointing & 3D Trace -->
+      <div class="expanded-table-block" id="tbl-pointing">
+        <h3 class="chart-heading-accent" style="margin-bottom: 12px;">2. Embodied Pointing &amp; Visual Trace Benchmarks (2D + Robo3D-Bench)</h3>
+        <div class="callout-box">
+          <p>
+            <strong>Severe Pixel-to-Space Gap Exposed:</strong> While baselines score strongly on 2D pointing (e.g., Embodied-R1.5 reaches 88.4% on RoboRefIt), <strong>none exceeds 9.1% on Robo3D-P</strong>. Robo3D-VLM tops all four 2D pointing benchmarks <em>and</em> leaps to <strong>72.0% on Robo3D-P</strong>, while cutting 3D trajectory error on <strong>Robo3D-T</strong> by <strong>47% RMSE</strong> and <strong>44% DFD</strong>.
+          </p>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: 0;">
+          <div>
+            <h4 class="section-heading" style="font-size: 16px;">Table 2: Embodied Pointing (2D &amp; 3D SR &uarr;)</h4>
+            <div class="table-scroll">
+              <table class="bench-table">
+                <thead>
+                  <tr class="subhead">
+                    <th class="col-model">Model</th>
+                    <th>RoboRefIt</th>
+                    <th>W2P</th>
+                    <th>VA-P</th>
+                    <th>PA</th>
+                    <th class="v-sep">Robo3D-P</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-model">GPT-5.6 Sol</td><td>86.9</td><td>61.5</td><td>59.5</td><td>70.8</td><td class="v-sep second">9.1</td></tr>
+                  <tr><td class="col-model">Qwen3-VL-8B</td><td>83.6</td><td>64.0</td><td>42.3</td><td>48.7</td><td class="v-sep">3.8</td></tr>
+                  <tr><td class="col-model">MiMo-Embodied</td><td>82.3</td><td>63.6</td><td>46.9</td><td>65.5</td><td class="v-sep">0.4</td></tr>
+                  <tr><td class="col-model">RoboBrain2.5</td><td>84.6</td><td>70.0</td><td>39.0</td><td>25.2</td><td class="v-sep">7.3</td></tr>
+                  <tr><td class="col-model">Pelican-VL-1.0</td><td>74.9</td><td>57.8</td><td>14.5</td><td>28.8</td><td class="v-sep">0.1</td></tr>
+                  <tr><td class="col-model">Embodied-R1.5</td><td class="second">88.4</td><td class="second">74.0</td><td class="second">73.7</td><td class="second">82.9</td><td class="v-sep">8.5</td></tr>
+                  <tr class="ours-row"><td class="col-model">Robo3D-VLM</td><td class="best">89.2</td><td class="best">75.0</td><td class="best">77.7</td><td class="best">87.1</td><td class="v-sep best">72.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">W2P: Where2Place, VA-P: VABench-Point, PA: Part-Afford.</p>
+          </div>
+
+          <div>
+            <h4 class="section-heading" style="font-size: 16px;">Table 3: Visual Trace Benchmarks (Error &darr;)</h4>
+            <div class="table-scroll">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th class="col-model" rowspan="2">Model</th>
+                    <th colspan="2">ShareRobot-V</th>
+                    <th colspan="2" class="v-sep">VABench-V</th>
+                    <th colspan="2" class="v-sep">Robo3D-T (cm)</th>
+                  </tr>
+                  <tr class="subhead">
+                    <th>RMSE&darr;</th><th>DFD&darr;</th>
+                    <th class="v-sep">RMSE&darr;</th><th>DFD&darr;</th>
+                    <th class="v-sep">RMSE&darr;</th><th>DFD&darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-model">GPT-5.6 Sol</td><td>19.63</td><td>27.89</td><td class="v-sep">11.45</td><td>16.04</td><td class="v-sep">20.07</td><td>28.55</td></tr>
+                  <tr><td class="col-model">Qwen3-VL-8B</td><td>22.58</td><td>32.47</td><td class="v-sep">15.30</td><td>21.80</td><td class="v-sep">39.43</td><td>47.69</td></tr>
+                  <tr><td class="col-model">RoboBrain2.5</td><td class="second">14.24</td><td class="second">19.97</td><td class="v-sep">14.04</td><td>19.42</td><td class="v-sep second">18.10</td><td class="second">25.70</td></tr>
+                  <tr><td class="col-model">Embodied-R1</td><td>23.20</td><td>32.90</td><td class="v-sep second">9.04</td><td class="second">12.21</td><td class="v-sep">&ndash;</td><td>&ndash;</td></tr>
+                  <tr><td class="col-model">Embodied-R1.5</td><td>15.79</td><td>22.64</td><td class="v-sep best">7.00</td><td class="best">9.83</td><td class="v-sep">21.50</td><td>30.50</td></tr>
+                  <tr class="ours-row"><td class="col-model">Robo3D-VLM</td><td class="best">13.42</td><td class="best">18.28</td><td class="v-sep">9.11</td><td>12.82</td><td class="v-sep best">9.65</td><td class="best">14.52</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">&ldquo;&ndash;&rdquo; indicates no support for 3D trajectory output.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="expanded-table-divider"></div>
+
+      <!-- BLOCK 3: SimplerEnv -->
+      <div class="expanded-table-block" id="tbl-simpler">
+        <h3 class="chart-heading-accent" style="margin-bottom: 12px;">3. SimplerEnv Zero-Shot Manipulation (WidowX VM &amp; Google Robot VA)</h3>
+        <div class="callout-box">
+          <p>
+            Evaluated <strong>zero-shot</strong> without any SimplerEnv or robot action training, Robo3D-VLM reaches <strong>88.4%</strong> on WidowX Visual Matching (+26.4 pts over GR00T-N1.5) and <strong>78.2%</strong> on Google Robot Variant Aggregation (+5.7 pts over GR00T-N1.6). On free-space stacking (<strong>Stack</strong>), it jumps from 36.1% to <strong>65.9%</strong>; on articulated <strong>Drawer</strong> manipulation, 3D end-effector traces boost SR to <strong>58.3%</strong>.
+          </p>
+        </div>
+        <div class="table-scroll">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th class="col-model" rowspan="2">Method</th>
+                <th colspan="5">WidowX Robot (Visual Matching)</th>
+                <th colspan="4" class="v-sep">Google Robot (Variant Aggregation)</th>
+              </tr>
+              <tr class="subhead">
+                <th>Spoon</th><th>Carrot</th><th>Stack</th><th>Eggplant</th><th>Avg.</th>
+                <th class="v-sep">Coke Can</th><th>Move Near</th><th>Drawer</th><th>Avg.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-sep"><td colspan="10">VLA Models (Action-Trained)</td></tr>
+              <tr><td class="col-model">OpenVLA</td><td>4.2</td><td>0.0</td><td>0.0</td><td>12.5</td><td>4.2</td><td class="v-sep">60.8</td><td>67.7</td><td>28.8</td><td>52.4</td></tr>
+              <tr><td class="col-model">SpatialVLA</td><td>16.7</td><td>25.0</td><td>29.2</td><td class="best">100.0</td><td>42.7</td><td class="v-sep">88.0</td><td>72.7</td><td>41.8</td><td>67.5</td></tr>
+              <tr><td class="col-model">&pi;<sub>0</sub>-FAST</td><td>29.1</td><td>21.9</td><td>10.8</td><td>66.6</td><td>32.1</td><td class="v-sep">77.6</td><td>68.2</td><td>31.3</td><td>59.0</td></tr>
+              <tr><td class="col-model">&pi;<sub>0.5</sub></td><td>49.3</td><td>64.7</td><td>44.7</td><td>69.7</td><td>57.1</td><td class="v-sep">87.4</td><td class="second">73.5</td><td>50.5</td><td>70.5</td></tr>
+              <tr><td class="col-model">GR00T-N1.5</td><td class="second">75.3</td><td>54.3</td><td>57.0</td><td>61.3</td><td class="second">62.0</td><td class="v-sep">69.3</td><td>68.7</td><td>35.8</td><td>57.9</td></tr>
+              <tr><td class="col-model">GR00T-N1.6</td><td>64.5</td><td>65.5</td><td>5.5</td><td class="second">93.0</td><td>57.1</td><td class="v-sep">89.6</td><td>68.3</td><td class="best">59.5</td><td class="second">72.5</td></tr>
+              <tr class="group-sep"><td colspan="10">Modular Pipelines (Zero-Shot)</td></tr>
+              <tr><td class="col-model">MOKA</td><td>45.8</td><td>41.6</td><td>33.3</td><td>12.5</td><td>33.3</td><td class="v-sep">56.1</td><td>45.8</td><td>18.3</td><td>40.1</td></tr>
+              <tr><td class="col-model">SoFar</td><td>55.5</td><td>56.9</td><td class="second">62.5</td><td>40.2</td><td>53.8</td><td class="v-sep second">93.1</td><td>62.5</td><td>40.3</td><td>65.3</td></tr>
+              <tr class="group-sep"><td colspan="10">Embodied VLMs (Zero-Shot)</td></tr>
+              <tr><td class="col-model">RoboPoint</td><td>16.7</td><td>20.8</td><td>8.3</td><td>25.0</td><td>17.7</td><td class="v-sep">18.1</td><td>20.8</td><td>0.0</td><td>13.0</td></tr>
+              <tr><td class="col-model">FSD</td><td>41.6</td><td>50.0</td><td>33.3</td><td>37.5</td><td>40.6</td><td class="v-sep">87.4</td><td>53.8</td><td>0.0</td><td>47.1</td></tr>
+              <tr><td class="col-model">Embodied-R1</td><td>62.5</td><td class="second">68.0</td><td>36.1</td><td>58.3</td><td>56.2</td><td class="v-sep second">93.1</td><td class="best">79.2</td><td>25.0</td><td>65.8</td></tr>
+              <tr class="ours-row"><td class="col-model">Robo3D-VLM (Ours)</td><td class="best">95.8</td><td class="best">91.7</td><td class="best">65.9</td><td class="best">100.0</td><td class="best">88.4</td><td class="v-sep best">97.2</td><td class="best">79.2</td><td class="second">58.3</td><td class="best">78.2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Table 4: SimplerEnv success rates (%). Variant Aggregation varies backgrounds, lighting, distractors, table textures, and camera poses.</p>
+      </div>
+
+      <div class="expanded-table-divider"></div>
+
+      <!-- BLOCK 4: Ablation & Joint Chain Training -->
+      <div class="expanded-table-block" id="tbl-ablation">
+        <h3 class="chart-heading-accent" style="margin-bottom: 12px;">4. Ablation Study &amp; Joint Full-Chain Synergy</h3>
+        <div class="callout-box">
+          <p>
+            Every component is essential for metric 3D accuracy: removing pixel-aligned 3D encoding drops Robo3D-P by <strong>30.5 pts</strong> (A vs E); replacing 3D rewards with 2D image-plane rewards drops Robo3D-P by <strong>19.4 pts</strong> while barely changing 2D W2P (D vs E); and <strong>joint training across the full reasoning chain</strong> consistently beats isolated training with gains growing downstream.
+          </p>
+        </div>
+
+        <div class="two-col-grid" style="margin-top: 0;">
+          <div>
+            <h4 class="section-heading" style="font-size: 16px;">Table 6: Core Design Ablation</h4>
+            <div class="table-scroll">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th class="col-model" rowspan="2">ID</th>
+                    <th rowspan="2">3D Enc.</th>
+                    <th rowspan="2">RFT</th>
+                    <th rowspan="2">Think</th>
+                    <th rowspan="2">Reward</th>
+                    <th class="v-sep" rowspan="2">W2P&uarr;</th>
+                    <th rowspan="2">Robo3D-P&uarr;</th>
+                    <th colspan="2" class="v-sep">Robo3D-T</th>
+                  </tr>
+                  <tr class="subhead">
+                    <th class="v-sep">RMSE&darr;</th><th>DFD&darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-model">A</td><td>&times;</td><td>&check;</td><td>&check;</td><td>3D</td><td class="v-sep">73.8</td><td>41.5</td><td class="v-sep">15.82</td><td>22.47</td></tr>
+                  <tr><td class="col-model">B</td><td>&check;</td><td>&times;</td><td>&times;</td><td>&ndash;</td><td class="v-sep">63.5</td><td>45.2</td><td class="v-sep">13.94</td><td>20.15</td></tr>
+                  <tr><td class="col-model">C</td><td>&check;</td><td>&check;</td><td>&times;</td><td>3D</td><td class="v-sep">73.2</td><td>67.4</td><td class="v-sep">10.38</td><td>15.61</td></tr>
+                  <tr><td class="col-model">D</td><td>&check;</td><td>&check;</td><td>&check;</td><td>2D</td><td class="v-sep">74.6</td><td>52.6</td><td class="v-sep">12.85</td><td>18.93</td></tr>
+                  <tr class="ours-row"><td class="col-model">E (Ours)</td><td>&check;</td><td>&check;</td><td>&check;</td><td>3D</td><td class="v-sep best">75.0</td><td class="best">72.0</td><td class="v-sep best">9.65</td><td class="best">14.52</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="section-heading" style="font-size: 16px;">Table S1: Joint vs. Separate Chain Training</h4>
+            <div class="table-scroll">
+              <table class="bench-table">
+                <thead>
+                  <tr class="subhead">
+                    <th class="col-model">Capability</th>
+                    <th>Benchmark</th>
+                    <th>Separate</th>
+                    <th>Joint (Ours)</th>
+                    <th>Gain (&Delta;)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="col-model">3D-REG</td><td>RoboRefIt</td><td>88.1</td><td class="best">89.2</td><td class="gain">+1.1</td></tr>
+                  <tr><td class="col-model">3D-REG</td><td>Robo3D-P (REG)</td><td>77.6</td><td class="best">80.5</td><td class="gain">+2.9</td></tr>
+                  <tr><td class="col-model">3D-OFG</td><td>Part-Afford</td><td>83.4</td><td class="best">87.1</td><td class="gain">+3.7</td></tr>
+                  <tr><td class="col-model">3D-OFG</td><td>Robo3D-P (OFG)</td><td>63.8</td><td class="best">70.0</td><td class="gain">+6.2</td></tr>
+                  <tr><td class="col-model">3D-RRG</td><td>Where2Place</td><td>72.0</td><td class="best">75.0</td><td class="gain">+3.0</td></tr>
+                  <tr><td class="col-model">3D-RRG</td><td>Robo3D-P (RRG)</td><td>58.7</td><td class="best">65.5</td><td class="gain">+6.8</td></tr>
+                  <tr><td class="col-model">3D-TG</td><td>Robo3D-T RMSE&darr;</td><td>11.20</td><td class="best">9.65</td><td class="gain">&minus;1.55</td></tr>
+                  <tr><td class="col-model">3D-TG</td><td>Robo3D-T DFD&darr;</td><td>16.90</td><td class="best">14.52</td><td class="gain">&minus;2.38</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: QUALITATIVE COMPARISONS & CASE ANALYSIS
+         ================================================================ -->
+    <div class="section-header-block" id="qualitative">
+      <div>
+        <span class="section-eyebrow">06 / Qualitative Study</span>
+        <h2 class="tagline">Qualitative Comparisons &amp; Case Analysis</h2>
+      </div>
+      <span class="tagline-sub">3D point-cloud grounding &amp; explicit full-chain reasoning traces</span>
+    </div>
+
+    <section class="card-surface">
+      <div class="expanded-table-block" style="margin-bottom: 30px;">
+        <h3 class="chart-heading-accent" style="font-size: 18px; margin-bottom: 12px;">Qualitative 3D Comparison on Robo3D-Bench</h3>
+        <div class="figure-frame" data-zoom-img="./assets/images/visualization.png" data-zoom-caption="Qualitative comparison of 3D embodied reasoning on Robo3D-Bench across GPT-5.6 Sol (G.S.), Qwen3-VL-8B (Q.V.), RoboBrain 2.5 (R.B.), and Robo3D-VLM (Ours).">
+          <img src="./assets/images/visualization.png" alt="Qualitative comparison on Robo3D-Bench in 3D point clouds">
+          <span class="figure-zoom-hint">Click to zoom</span>
+        </div>
+        <p class="figure-caption" style="margin-bottom: 0;">
+          We compare GPT-5.6 Sol (G.S.), Qwen3-VL-8B (Q.V.), RoboBrain 2.5 (R.B.), and <strong>Robo3D-VLM (Ours)</strong> in 3D point clouds. Baselines frequently drift off-surface in depth or collide in 3D even when 2D projections appear plausible, whereas Robo3D-VLM grounds every capability accurately in metric 3D.
+        </p>
+      </div>
+
+      <div class="expanded-table-divider"></div>
+
+      <div class="expanded-table-block" style="margin-bottom: 0;">
+        <h3 class="chart-heading-accent" style="font-size: 18px; margin-bottom: 12px;">Full-Chain &lt;think&gt; Case Analysis (3D-REG &rarr; 3D-OFG &rarr; 3D-RRG &rarr; 3D-TG)</h3>
+        <div class="figure-frame" data-zoom-img="./assets/images/case_analysis.png" data-zoom-caption="Case analysis of Robo3D-VLM along the full 3D embodied reasoning chain: RGB + Point Cloud inputs, explicit <think> reasoning, and unified <point3d> outputs.">
+          <img src="./assets/images/case_analysis.png" alt="Case analysis of Robo3D-VLM reasoning traces across 3D-REG, 3D-OFG, 3D-RRG, and 3D-TG">
+          <span class="figure-zoom-hint">Click to zoom</span>
+        </div>
+        <p class="figure-caption" style="margin-bottom: 0;">
+          Robo3D-VLM first perceives relevant objects and 3D spatial relations (<span style="color: #ea580c; font-weight: 600;">orange</span>), reasons about contact geometry or motion constraints (<span style="color: #059669; font-weight: 600;">green</span>), and outputs metric 3D points in <code class="mono">&lt;point3d&gt;[[u, v, d]]&lt;/point3d&gt;</code> &mdash; even separating overlapping objects in depth (e.g., hammer handle vs. book underneath).
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 7: BIBTEX
+         ================================================================ -->
+    <div class="section-header-block" id="bibtex">
+      <div>
+        <span class="section-eyebrow">07 / Citation</span>
+        <h2 class="tagline">BibTeX</h2>
+      </div>
+      <span class="tagline-sub">Cite Robo3D-VLM</span>
+    </div>
+
+    <div class="bibtex-card">
+      <div class="bibtex-header">
+        <div class="bibtex-title">
+          <span>Robo3D-VLM</span>
+          <span class="bibtex-venue">arXiv 2026</span>
+        </div>
+        <button class="copy-btn" id="copyBibtexBtn">Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtexCode">@article{qi2026robo3dvlm,
+  title   = {Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation},
+  author  = {Qi, Mingchao and Liu, Zihao and Li, Yuanjin and Li, Jie and Meng, Yuebo and Liu, Xing and Liu, Zhengxiong and Huang, Panfeng},
+  journal = {arXiv preprint arXiv:2611.38702},
+  year    = {2026}
+}</code></pre>
+    </div>
+
+    <footer class="page-footer">
+      <strong>Robo3D-VLM</strong> &middot; Grounding Embodied Reasoning in 3D for Robotic Manipulation.<br>
+      <a href="https://arxiv.org/abs/2611.38702" target="_blank" rel="noopener">arXiv:2611.38702</a> &middot;
+      <a href="https://github.com/MingchaoQi/Robo3D-VLM" target="_blank" rel="noopener">GitHub</a> &middot;
+      <a href="https://huggingface.co/datasets/MingchaoQi/Robo3D_Bench" target="_blank" rel="noopener">Robo3D-Bench</a>
+    </footer>
+  </main>
+
+  <!-- Universal Lightbox Modal (for figures & expanded videos) -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Media preview">
+    <div class="lightbox-content">
+      <div class="lightbox-body" id="lightboxBody"></div>
+      <div class="lightbox-footer">
+        <span id="lightboxCaption"></span>
+        <button class="lightbox-close" id="lightboxClose">Close (ESC)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./static/js/main.js"></script>
+</body>
+
+</html>
