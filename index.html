@@ -6,7 +6,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg?v=4">
-  <meta name="description" content="Robo3D-VLM is a 7B 3D-aware vision-language model that grounds the full chain of embodied reasoning in metric 3D space for zero-shot robotic manipulation.">
+  <link rel="canonical" href="https://mingchaoqi.github.io/Robo3D-VLM/">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Robo3D-VLM is a 7B 3D-aware vision-language model that grounds the full chain of embodied reasoning in metric 3D space for zero-shot robotic manipulation (arXiv:2611.38702).">
+  <meta name="keywords" content="Robo3D-VLM, Robo3D-3M, Robo3D-Bench, 3D embodied reasoning, robotic manipulation, vision-language model, VLM, GRPO, reinforcement fine-tuning, 3D grounding, 3D trajectory, zero-shot manipulation, arXiv:2611.38702">
+  <meta name="author" content="Mingchao Qi, Zihao Liu, Yuanjin Li, Jie Li, Yuebo Meng, Xing Liu, Zhengxiong Liu, Panfeng Huang">
+
+  <!-- Google Scholar / Academic Citation Metadata -->
+  <meta name="citation_title" content="Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation">
+  <meta name="citation_author" content="Qi, Mingchao">
+  <meta name="citation_author" content="Liu, Zihao">
+  <meta name="citation_author" content="Li, Yuanjin">
+  <meta name="citation_author" content="Li, Jie">
+  <meta name="citation_author" content="Meng, Yuebo">
+  <meta name="citation_author" content="Liu, Xing">
+  <meta name="citation_author" content="Liu, Zhengxiong">
+  <meta name="citation_author" content="Huang, Panfeng">
+  <meta name="citation_publication_date" content="2026/11/28">
+  <meta name="citation_online_date" content="2026/12/01">
+  <meta name="citation_arxiv_id" content="2611.38702">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.38702">
+  <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2611.38702">
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Robo3D-VLM">
+  <meta property="og:title" content="Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation">
+  <meta property="og:description" content="A 7B 3D-aware VLM that grounds the full chain of embodied reasoning in metric 3D space via pixel-aligned 3D visual encoding and 3D-rewarded GRPO, achieving 72.0% on Robo3D-P and 88.0% zero-shot SR on real-world Franka tasks.">
+  <meta property="og:url" content="https://mingchaoqi.github.io/Robo3D-VLM/">
+  <meta property="og:image" content="https://mingchaoqi.github.io/Robo3D-VLM/assets/images/overview.png">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation">
+  <meta name="twitter:description" content="Grounding the full chain of embodied reasoning in metric 3D space for zero-shot robotic manipulation (arXiv:2611.38702).">
+  <meta name="twitter:image" content="https://mingchaoqi.github.io/Robo3D-VLM/assets/images/overview.png">
+
+  <!-- Structured Data (Schema.org ScholarlyArticle) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation",
+    "name": "Robo3D-VLM: Grounding Embodied Reasoning in 3D for Robotic Manipulation",
+    "description": "Robo3D-VLM is a 7B vision-language model that grounds the full chain of embodied reasoning in metric 3D space via pixel-aligned 3D visual encoding, supervised fine-tuning, and 3D-rewarded GRPO reinforcement fine-tuning.",
+    "url": "https://mingchaoqi.github.io/Robo3D-VLM/",
+    "mainEntityOfPage": "https://mingchaoqi.github.io/Robo3D-VLM/",
+    "image": "https://mingchaoqi.github.io/Robo3D-VLM/assets/images/overview.png",
+    "datePublished": "2026-11-28",
+    "inLanguage": "en",
+    "identifier": "arXiv:2611.38702",
+    "sameAs": [
+      "https://arxiv.org/abs/2611.38702",
+      "https://github.com/MingchaoQi/Robo3D-VLM",
+      "https://huggingface.co/datasets/MingchaoQi/Robo3D_Bench"
+    ],
+    "encoding": {
+      "@type": "MediaObject",
+      "contentUrl": "https://arxiv.org/pdf/2611.38702",
+      "encodingFormat": "application/pdf"
+    },
+    "author": [
+      { "@type": "Person", "name": "Mingchao Qi" },
+      { "@type": "Person", "name": "Zihao Liu" },
+      { "@type": "Person", "name": "Yuanjin Li" },
+      { "@type": "Person", "name": "Jie Li" },
+      { "@type": "Person", "name": "Yuebo Meng" },
+      { "@type": "Person", "name": "Xing Liu" },
+      { "@type": "Person", "name": "Zhengxiong Liu" },
+      { "@type": "Person", "name": "Panfeng Huang" }
+    ],
+    "keywords": [
+      "Robo3D-VLM",
+      "Robo3D-3M",
+      "Robo3D-Bench",
+      "3D embodied reasoning",
+      "robotic manipulation",
+      "vision-language model",
+      "reinforcement fine-tuning"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -994,7 +1074,8 @@
 
     <footer class="page-footer">
       <strong>Robo3D-VLM</strong> &middot; Grounding Embodied Reasoning in 3D for Robotic Manipulation.<br>
-      <a href="https://arxiv.org/abs/2611.38702" target="_blank" rel="noopener">arXiv:2611.38702</a> &middot;
+      <a href="https://arxiv.org/abs/2611.38702" target="_blank" rel="noopener">arXiv:2611.38702</a>
+      (<a href="https://arxiv.org/pdf/2611.38702" target="_blank" rel="noopener">PDF</a>) &middot;
       <a href="https://github.com/MingchaoQi/Robo3D-VLM" target="_blank" rel="noopener">GitHub</a> &middot;
       <a href="https://huggingface.co/datasets/MingchaoQi/Robo3D_Bench" target="_blank" rel="noopener">Robo3D-Bench</a>
     </footer>
